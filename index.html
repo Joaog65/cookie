@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Destroyer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="panel stats-panel">
+        <h2>PC Destroyer</h2>
+        <p class="sidebar-subtitle">Clique no computador e destrua-o com estilo.</p>
+        <div class="stat-row"><span>Moedas</span><strong id="coins">0</strong></div>
+        <div class="stat-row"><span>Cliques</span><strong id="totalClicks">0</strong></div>
+        <div class="stat-row"><span>PCs destruídos</span><strong id="computersDestroyed">0</strong></div>
+        <div class="stat-row"><span>Nível</span><strong id="playerLevel">1</strong></div>
+        <div class="stat-row"><span>Prestígio</span><strong id="prestigeLevel">0</strong></div>
+        <div class="progress-bar">
+          <span id="computerStageLabel">Novo</span>
+          <div class="life-bar"><div id="computerHealthBar"></div></div>
+        </div>
+      </div>
+
+      <div class="panel mission-panel">
+        <h3>Missão diária</h3>
+        <p id="missionText">Carregando...</p>
+        <div class="mission-progress"><div id="missionProgressBar"></div></div>
+        <button id="claimEventBtn" class="event-button">Reivindicar evento</button>
+        <p id="eventText" class="event-text"></p>
+      </div>
+
+      <div class="panel shop-panel">
+        <h3>Loja</h3>
+        <div id="shopItems"></div>
+        <button id="prestigeBtn" class="prestige-button">Prestígio</button>
+      </div>
+    </aside>
+
+    <main class="game-area">
+      <section class="computer-card">
+        <div class="computer-frame" id="computerFrame">
+          <div class="desk-surface"></div>
+          <div class="pc-case"></div>
+          <div class="computer-screen" id="computerScreen">
+            <div class="screen-glow"></div>
+            <div class="screen-logo">PC</div>
+          </div>
+          <div class="monitor-stand"></div>
+          <div class="keyboard"></div>
+          <div class="mouse"></div>
+          <div class="smoke-layer" id="smokeLayer"></div>
+          <div class="spark-layer" id="sparkLayer"></div>
+          <div class="damage-overlay" id="damageOverlay"></div>
+          <div class="particle-layer" id="particleLayer"></div>
+        </div>
+        <div class="computer-info">
+          <h3 id="computerName">Terminal Básico</h3>
+          <p id="computerRarity">Comum</p>
+          <div class="stage-label">Estado: <strong id="stageLabel">Novo</strong></div>
+        </div>
+      </section>
+
+      <section class="actions-panel">
+        <button id="hitButton" class="hit-button">DESTRUIR</button>
+        <div class="floating-container" id="floatingContainer"></div>
+      </section>
+
+      <section class="extra-info">
+        <div class="mini-card">
+          <span>Auto</span>
+          <strong id="autoInfo">0 cps</strong>
+        </div>
+        <div class="mini-card">
+          <span>Passivo</span>
+          <strong id="passiveInfo">0/s</strong>
+        </div>
+        <div class="mini-card">
+          <span>Multiplicador</span>
+          <strong id="multiplierInfo">x1</strong>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
