@@ -1,95 +1,212 @@
 <!DOCTYPE html>
+<!-- Define o tipo de documento como HTML5 para garantir a renderização correta no navegador -->
 <html lang="pt-BR">
+<!-- Define o idioma da página como português brasileiro -->
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PC Destroyer</title>
-  <link rel="stylesheet" href="styles.css" />
+    <!-- Seção de configuração e meta-informações da página -->
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres como UTF-8 para suportar acentos e caracteres especiais -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Configura a visualização responsiva para diferentes tamanhos de tela (mobile, tablet, desktop) -->
+    
+    <title>🍪 Cookie Clicker Educativo - Aprenda sobre Cookies</title>
+    <!-- Define o título da página que aparece na aba do navegador -->
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Vincula o arquivo CSS externo que contém todos os estilos da página -->
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Importa a fonte 'Orbitron' do Google Fonts, que tem um visual futurista -->
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="panel stats-panel">
-        <h2>PC Destroyer</h2>
-        <p class="sidebar-subtitle">Clique no computador e destrua-o com estilo.</p>
-        <div class="stat-row"><span>Moedas</span><strong id="coins">0</strong></div>
-        <div class="stat-row"><span>Cliques</span><strong id="totalClicks">0</strong></div>
-        <div class="stat-row"><span>PCs destruídos</span><strong id="computersDestroyed">0</strong></div>
-        <div class="stat-row"><span>Nível</span><strong id="playerLevel">1</strong></div>
-        <div class="stat-row"><span>Prestígio</span><strong id="prestigeLevel">0</strong></div>
-        <div class="progress-bar">
-          <span id="computerStageLabel">Novo</span>
-          <div class="life-bar"><div id="computerHealthBar"></div></div>
+    <!-- Corpo principal da página onde o conteúdo visível aparece -->
+    
+    <div class="container">
+        <!-- Contêiner principal que centraliza e organiza todo o conteúdo -->
+        
+        <header>
+            <!-- Cabeçalho da página com informações e título -->
+            
+            <h1>🍪 COOKIE CLICKER</h1>
+            <!-- Título principal com emoji de cookie -->
+            
+            <p class="subtitle">Aprenda como os Cookies funcionam na Web</p>
+            <!-- Subtítulo explicativo sobre o tema educativo -->
+            
+            <div class="info-box">
+                <!-- Caixa de informação com explicação sobre o que é um cookie -->
+                <p><strong>O que é um Cookie?</strong> Um cookie é um pequeno arquivo de dados armazenado no seu navegador que mantém informações sobre você (preferências, pontuações, login, etc). Ao fechar e reabrir o site, seus dados ainda estarão aqui! Tente fechar e reabrir esta página - sua pontuação será mantida! 🔄</p>
+                <!-- Explicação educativa sobre cookies com chamada para teste -->
+            </div>
+        </header>
+        
+        <div class="game-container">
+            <!-- Contêiner que agrupa o jogo e suas informações -->
+            
+            <div class="stats-panel">
+                <!-- Painel lateral com estatísticas do jogo -->
+                
+                <div class="stat">
+                    <!-- Stat individual para pontos por clique -->
+                    <span class="stat-label">💰 Pontos por Clique:</span>
+                    <!-- Label que identifica a estatística -->
+                    <span class="stat-value" id="pointsPerClick">1</span>
+                    <!-- Span onde o valor dinâmico será exibido via JavaScript -->
+                </div>
+                
+                <div class="stat">
+                    <!-- Stat individual para pontos totais -->
+                    <span class="stat-label">🏆 Pontos Totais:</span>
+                    <!-- Label que mostra o total acumulado -->
+                    <span class="stat-value" id="totalPoints">0</span>
+                    <!-- Span onde o total de pontos será exibido e atualizado -->
+                </div>
+                
+                <div class="stat">
+                    <!-- Stat individual para cliques realizados -->
+                    <span class="stat-label">🖱️ Total de Cliques:</span>
+                    <!-- Label para contar quantos cliques foram feitos -->
+                    <span class="stat-value" id="clickCount">0</span>
+                    <!-- Span com o contador de cliques -->
+                </div>
+                
+                <div class="stat">
+                    <!-- Stat individual para power-ups ativos -->
+                    <span class="stat-label">⚡ Power-ups Ativos:</span>
+                    <!-- Label mostrando quantos power-ups estão ativos -->
+                    <span class="stat-value" id="activePowerUps">0</span>
+                    <!-- Span que mostra a quantidade de power-ups em uso -->
+                </div>
+                
+                <button class="btn-reset" onclick="resetGame()">
+                    <!-- Botão para resetar o jogo e limpar os cookies -->
+                    🔄 Limpar Dados (Deletar Cookie)
+                    <!-- Texto do botão explicando que deleta os dados armazenados -->
+                </button>
+                <!-- Botão que chama a função resetGame() quando clicado -->
+            </div>
+            
+            <div class="game-main">
+                <!-- Área principal do jogo com o cookie clicável -->
+                
+                <div class="cookie-box">
+                    <!-- Caixa que contém o cookie grande e interativo -->
+                    
+                    <button id="cookieButton" class="cookie-button" onclick="clickCookie()">
+                        <!-- Botão principal do cookie que registra cada clique -->
+                        🍪
+                        <!-- Emoji do cookie como elemento visual -->
+                    </button>
+                    <!-- Botão que chama a função clickCookie() a cada clique do usuário -->
+                    
+                    <p class="click-feedback" id="clickFeedback">+1</p>
+                    <!-- Parágrafo que mostra a animação dos pontos ao clicar (ex: +1, +10) -->
+                </div>
+                
+                <div class="powerups-container">
+                    <!-- Container que organiza todos os power-ups disponíveis -->
+                    
+                    <h3>⚡ Power-ups (Clique para ativar)</h3>
+                    <!-- Título indicando a seção de power-ups interativos -->
+                    
+                    <div class="powerup-item" id="powerup1">
+                        <!-- Item do primeiro power-up (2x multiplicador) -->
+                        <button onclick="activatePowerUp(2, 'Multiplicador 2x', 10000)" class="powerup-btn">
+                            <!-- Botão que ativa o power-up ao ser clicado -->
+                            <span class="powerup-icon">2️⃣</span>
+                            <!-- Ícone visual do power-up -->
+                            <span class="powerup-name">Multiplicador 2x</span>
+                            <!-- Nome descritivo do poder -->
+                            <span class="powerup-time">⏱️ 10s</span>
+                            <!-- Duração do efeito em segundos -->
+                        </button>
+                        <!-- Fim do botão do primeiro power-up -->
+                    </div>
+                    
+                    <div class="powerup-item" id="powerup2">
+                        <!-- Item do segundo power-up (5x multiplicador) -->
+                        <button onclick="activatePowerUp(5, 'Multiplicador 5x', 5000)" class="powerup-btn">
+                            <!-- Botão que ativa o segundo power-up -->
+                            <span class="powerup-icon">5️⃣</span>
+                            <!-- Ícone visual do poder 5x -->
+                            <span class="powerup-name">Multiplicador 5x</span>
+                            <!-- Nome do poder potenciado -->
+                            <span class="powerup-time">⏱️ 5s</span>
+                            <!-- Duração mais curta que o anterior -->
+                        </button>
+                    </div>
+                    
+                    <div class="powerup-item" id="powerup3">
+                        <!-- Item do terceiro power-up (10x multiplicador) -->
+                        <button onclick="activatePowerUp(10, 'Multiplicador 10x', 3000)" class="powerup-btn">
+                            <!-- Botão que ativa o terceiro e mais potente power-up -->
+                            <span class="powerup-icon">🔟</span>
+                            <!-- Ícone visual do poder máximo -->
+                            <span class="powerup-name">Multiplicador 10x</span>
+                            <!-- Nome do poder extremamente potenciado -->
+                            <span class="powerup-time">⏱️ 3s</span>
+                            <!-- Duração bem curta por ser o mais poderoso -->
+                        </button>
+                    </div>
+                    
+                    <div class="powerup-item" id="powerup4">
+                        <!-- Item do quarto power-up (Clique automático) -->
+                        <button onclick="activateAutoClicker(100, 5000)" class="powerup-btn">
+                            <!-- Botão que ativa o clicker automático -->
+                            <span class="powerup-icon">🤖</span>
+                            <!-- Ícone de robô representando automação -->
+                            <span class="powerup-name">Auto Clicker</span>
+                            <!-- Nome do poder que clica automaticamente -->
+                            <span class="powerup-time">⏱️ 5s</span>
+                            <!-- Duração do clique automático -->
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="explanation-panel">
+                <!-- Painel lateral direito com explicações sobre o funcionamento -->
+                
+                <h3>📚 Como Funciona?</h3>
+                <!-- Título da seção explicativa -->
+                
+                <div class="explanation-item">
+                    <!-- Item individual de explicação -->
+                    <h4>1️⃣ Armazenamento Local</h4>
+                    <!-- Subtítulo sobre armazenamento de dados -->
+                    <p>Usamos <code>localStorage</code> (um tipo de cookie) para guardar seus dados. Quando você fecha e reabre o site, as informações continuam aqui!</p>
+                    <!-- Explicação detalhada sobre localStorage -->
+                </div>
+                
+                <div class="explanation-item">
+                    <!-- Segundo item de explicação -->
+                    <h4>2️⃣ Multiplicadores</h4>
+                    <!-- Subtítulo sobre o sistema de multiplicadores -->
+                    <p>Os power-ups funcionam como multiplicadores. Se você tem 2x e clica, ganha 2 pontos em vez de 1!</p>
+                    <!-- Explicação de como os multiplicadores funcionam -->
+                </div>
+                
+                <div class="explanation-item">
+                    <!-- Terceiro item de explicação -->
+                    <h4>3️⃣ Segurança de Cookies</h4>
+                    <!-- Subtítulo sobre segurança -->
+                    <p>Este site usa cookies seguros no navegador. Dados sensíveis (senhas, cartões) devem ser protegidos pelo servidor!</p>
+                    <!-- Aviso sobre boas práticas de segurança -->
+                </div>
+            </div>
         </div>
-      </div>
-
-      <div class="panel mission-panel">
-        <h3>Missão diária</h3>
-        <p id="missionText">Carregando...</p>
-        <div class="mission-progress"><div id="missionProgressBar"></div></div>
-        <button id="claimEventBtn" class="event-button">Reivindicar evento</button>
-        <p id="eventText" class="event-text"></p>
-      </div>
-
-      <div class="panel shop-panel">
-        <h3>Loja</h3>
-        <div id="shopItems"></div>
-        <button id="prestigeBtn" class="prestige-button">Prestígio</button>
-      </div>
-    </aside>
-
-    <main class="game-area">
-      <section class="computer-card">
-        <div class="computer-frame" id="computerFrame">
-          <div class="desk-surface"></div>
-          <div class="pc-case"></div>
-          <div class="computer-screen" id="computerScreen">
-            <div class="screen-glow"></div>
-            <div class="screen-logo">PC</div>
-          </div>
-          <div class="monitor-stand"></div>
-          <div class="keyboard"></div>
-          <div class="mouse"></div>
-          <div class="smoke-layer" id="smokeLayer"></div>
-          <div class="spark-layer" id="sparkLayer"></div>
-          <div class="damage-overlay" id="damageOverlay"></div>
-          <div class="particle-layer" id="particleLayer"></div>
-        </div>
-        <div class="computer-info">
-          <h3 id="computerName">Terminal Básico</h3>
-          <p id="computerRarity">Comum</p>
-          <div class="stage-label">Estado: <strong id="stageLabel">Novo</strong></div>
-        </div>
-      </section>
-
-      <section class="actions-panel">
-        <button id="hitButton" class="hit-button">DESTRUIR</button>
-        <div class="floating-container" id="floatingContainer"></div>
-      </section>
-
-      <section class="extra-info">
-        <div class="mini-card">
-          <span>Auto</span>
-          <strong id="autoInfo">0 cps</strong>
-        </div>
-        <div class="mini-card">
-          <span>Passivo</span>
-          <strong id="passiveInfo">0/s</strong>
-        </div>
-        <div class="mini-card">
-          <span>Multiplicador</span>
-          <strong id="multiplierInfo">x1</strong>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script type="module" src="main.js"></script>
-</body>
-</html>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+        
+        <footer>
+            <!-- Rodapé da página -->
+            <p>🎓 Site Educativo - Aprenda sobre Cookies, localStorage e JavaScript | &copy; 2026</p>
+            <!-- Texto de copyright e informação educativa -->
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+    <!-- Vincula o arquivo JavaScript externo que contém toda a lógica interativa do jogo -->
 </body>
 </html>

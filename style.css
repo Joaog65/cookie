@@ -1,0 +1,702 @@
+/* ============================================ */
+/* ESTILOS GLOBAIS - Configurações de toda página */
+/* ============================================ */
+
+* {
+    /* Seletor universal que aplica estilos a todos os elementos */
+    margin: 0;
+    /* Remove a margem padrão do navegador (espaço externo) */
+    padding: 0;
+    /* Remove o espaçamento interno padrão (padding) */
+    box-sizing: border-box;
+    /* Garante que largura e altura incluam padding e borda (facilita cálculos) */
+}
+
+body {
+    /* Estilos que aplicam a todo o corpo da página */
+    font-family: 'Orbitron', sans-serif;
+    /* Define a fonte como Orbitron (futurista) e sans-serif como alternativa */
+    background: linear-gradient(135deg, #0a1628 0%, #1a3a52 50%, #0f2847 100%);
+    /* Cria um gradiente de fundo que mescla cores azuis escuras (estética futurista) */
+    color: #00ff99;
+    /* Define a cor do texto como verde neon (contraste com fundo azul escuro) */
+    min-height: 100vh;
+    /* Garante que a página tem altura mínima igual à altura da janela do navegador */
+    display: flex;
+    /* Usa flexbox para facilitar o layout (alinhamento de elementos) */
+    justify-content: center;
+    /* Centra os elementos horizontalmente */
+    align-items: center;
+    /* Centra os elementos verticalmente */
+    overflow-x: hidden;
+    /* Esconde qualquer conteúdo que saia pela largura (evita scroll horizontal) */
+}
+
+/* ============================================ */
+/* CONTAINER PRINCIPAL - Divisor externo */
+/* ============================================ */
+
+.container {
+    /* Container que agrupa todo o conteúdo central */
+    width: 95%;
+    /* Define a largura como 95% da tela (deixa margens nas laterais) */
+    max-width: 1400px;
+    /* Define a largura máxima para não ficar muito grande em telas grandes */
+    background: rgba(10, 22, 40, 0.8);
+    /* Fundo semi-transparente com a cor azul principal */
+    border: 2px solid #00ffff;
+    /* Borda ciano brilhante (estética futurista) */
+    border-radius: 20px;
+    /* Arredonda as bordas em 20px para aparência moderna */
+    padding: 40px;
+    /* Espaçamento interno de 40px */
+    box-shadow: 0 0 30px rgba(0, 255, 153, 0.3), 0 0 60px rgba(0, 255, 255, 0.2);
+    /* Cria sombras brilhantes em verde e ciano para efeito neon */
+    animation: glow 3s ease-in-out infinite;
+    /* Aplica animação de brilho contínuo (definida mais abaixo em @keyframes) */
+}
+
+/* ============================================ */
+/* ANIMAÇÃO DE BRILHO - Efeito neon pulsante */
+/* ============================================ */
+
+@keyframes glow {
+    /* Define uma animação chamada 'glow' */
+    0% {
+        /* Início da animação */
+        box-shadow: 0 0 30px rgba(0, 255, 153, 0.3), 0 0 60px rgba(0, 255, 255, 0.2);
+        /* Sombra com opacidade moderada */
+    }
+    50% {
+        /* Meio da animação */
+        box-shadow: 0 0 40px rgba(0, 255, 153, 0.6), 0 0 80px rgba(0, 255, 255, 0.4);
+        /* Sombra com opacidade aumentada (mais brilhante) */
+    }
+    100% {
+        /* Fim da animação (retorna ao início) */
+        box-shadow: 0 0 30px rgba(0, 255, 153, 0.3), 0 0 60px rgba(0, 255, 255, 0.2);
+        /* Retorna à opacidade inicial */
+    }
+}
+
+/* ============================================ */
+/* CABEÇALHO - Header da página */
+/* ============================================ */
+
+header {
+    /* Estilos para o cabeçalho da página */
+    text-align: center;
+    /* Centraliza todo o texto do header */
+    margin-bottom: 40px;
+    /* Espaço abaixo do header (40px) */
+    border-bottom: 2px solid #00ff99;
+    /* Linha verde abaixo do header */
+    padding-bottom: 30px;
+    /* Espaço interno abaixo (entre o conteúdo e a linha) */
+}
+
+header h1 {
+    /* Estilos para o título principal H1 */
+    font-size: 3.5em;
+    /* Tamanho do texto muito grande (3.5 vezes o tamanho padrão) */
+    color: #00ffff;
+    /* Cor ciano brilhante */
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ff99;
+    /* Sombra de texto que cria efeito neon brilhante */
+    margin-bottom: 10px;
+    /* Espaço abaixo do título */
+    animation: float 3s ease-in-out infinite;
+    /* Faz o título flutuar (animação definida abaixo) */
+}
+
+@keyframes float {
+    /* Define animação de flutuação */
+    0%, 100% {
+        transform: translateY(0px);
+        /* Sem movimento vertical */
+    }
+    50% {
+        transform: translateY(-10px);
+        /* Move 10px para cima no meio da animação */
+    }
+}
+
+.subtitle {
+    /* Estilos para o subtítulo */
+    font-size: 1.3em;
+    /* Tamanho do texto em 1.3x do padrão */
+    color: #00ff99;
+    /* Cor verde neon */
+    margin-bottom: 20px;
+    /* Espaço abaixo */
+}
+
+.info-box {
+    /* Caixa de informação educativa */
+    background: rgba(0, 255, 153, 0.05);
+    /* Fundo com verde bem transparente (5% de opacidade) */
+    border: 1px solid #00ff99;
+    /* Borda verde */
+    border-radius: 10px;
+    /* Bordas levemente arredondadas */
+    padding: 20px;
+    /* Espaçamento interno */
+    margin-top: 20px;
+    /* Espaço acima */
+    font-size: 0.95em;
+    /* Tamanho do texto ligeiramente menor */
+    line-height: 1.6;
+    /* Espaço entre linhas de texto para melhor leitura */
+}
+
+/* ============================================ */
+/* CONTAINER DO JOGO - Layout principal */
+/* ============================================ */
+
+.game-container {
+    /* Container que agrupa o jogo e painéis laterais */
+    display: grid;
+    /* Usa grid layout para organizar em colunas */
+    grid-template-columns: 250px 1fr 250px;
+    /* 3 colunas: esquerda 250px (fixa), meio flexível, direita 250px (fixa) */
+    gap: 30px;
+    /* Espaço de 30px entre as colunas */
+    margin: 40px 0;
+    /* Espaço acima e abaixo do container */
+}
+
+/* ============================================ */
+/* PAINEL DE ESTATÍSTICAS - Coluna esquerda */
+/* ============================================ */
+
+.stats-panel {
+    /* Painel que mostra as estatísticas do jogo */
+    background: rgba(0, 255, 255, 0.05);
+    /* Fundo com ciano muito transparente */
+    border: 1px solid #00ffff;
+    /* Borda ciano */
+    border-radius: 15px;
+    /* Bordas arredondadas */
+    padding: 20px;
+    /* Espaçamento interno */
+    display: flex;
+    /* Usa flexbox para organizar itens verticalmente */
+    flex-direction: column;
+    /* Organiza items em coluna (verticalmente) */
+    gap: 15px;
+    /* Espaço de 15px entre cada stat */
+    height: fit-content;
+    /* Altura se adapta ao conteúdo */
+    position: sticky;
+    /* Quando a página rolar, o painel fica fixo no topo */
+    top: 20px;
+    /* Fica a 20px do topo quando sticky */
+}
+
+.stat {
+    /* Estilo para cada item de estatística individual */
+    background: rgba(0, 255, 153, 0.1);
+    /* Fundo com verde bem transparente */
+    border-left: 3px solid #00ff99;
+    /* Borda esquerda verde para destaque */
+    padding: 12px;
+    /* Espaçamento interno */
+    border-radius: 5px;
+    /* Bordas levemente arredondadas */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    gap: 5px;
+    /* Espaço entre label e valor */
+}
+
+.stat-label {
+    /* Estilos para o rótulo da estatística */
+    font-size: 0.85em;
+    /* Tamanho pequeno */
+    color: #00ffff;
+    /* Cor ciano */
+    font-weight: bold;
+    /* Texto em negrito */
+}
+
+.stat-value {
+    /* Estilos para o valor exibido da estatística */
+    font-size: 1.5em;
+    /* Tamanho grande */
+    color: #00ff99;
+    /* Cor verde brilhante */
+    font-weight: bold;
+    /* Texto em negrito */
+    text-shadow: 0 0 5px #00ff99;
+    /* Sombra verde para efeito neon */
+}
+
+.btn-reset {
+    /* Botão para resetar o jogo */
+    background: linear-gradient(135deg, #ff0055 0%, #ff6600 100%);
+    /* Gradiente vermelho-laranja (cores quentes para ação destrutiva) */
+    color: #fff;
+    /* Texto branco */
+    border: 2px solid #ff0055;
+    /* Borda vermelha */
+    padding: 12px 15px;
+    /* Espaçamento interno */
+    border-radius: 8px;
+    /* Bordas arredondadas */
+    cursor: pointer;
+    /* Cursor muda para indicar clicabilidade */
+    font-size: 0.9em;
+    /* Tamanho de texto pequeno */
+    font-weight: bold;
+    /* Texto em negrito */
+    transition: all 0.3s ease;
+    /* Transição suave de 0.3s para efeitos hover */
+    text-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+    /* Sombra de texto vermelha */
+}
+
+.btn-reset:hover {
+    /* Estilos quando o mouse passa sobre o botão */
+    transform: scale(1.05);
+    /* Aumenta o tamanho em 5% */
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+    /* Adiciona sombra vermelha */
+}
+
+.btn-reset:active {
+    /* Estilos quando o botão é clicado */
+    transform: scale(0.95);
+    /* Diminui o tamanho em 5% (efeito de pressão) */
+}
+
+/* ============================================ */
+/* ÁREA PRINCIPAL DO JOGO - Coluna central */
+/* ============================================ */
+
+.game-main {
+    /* Área central onde fica o cookie e os power-ups */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    gap: 40px;
+    /* Espaço de 40px entre seções */
+    align-items: center;
+    /* Centra horizontalmente */
+}
+
+.cookie-box {
+    /* Caixa que contém o botão do cookie principal */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centra horizontalmente */
+    gap: 20px;
+    /* Espaço entre elementos */
+    position: relative;
+    /* Necessário para o feedback de pontos ficar posicionado corretamente */
+}
+
+.cookie-button {
+    /* Botão grande do cookie clicável */
+    width: 200px;
+    /* Largura de 200px */
+    height: 200px;
+    /* Altura de 200px (forma quadrada) */
+    font-size: 6em;
+    /* Emoji muito grande (6 vezes o padrão) */
+    border: 3px solid #00ff99;
+    /* Borda verde */
+    background: linear-gradient(135deg, rgba(0, 255, 153, 0.2) 0%, rgba(0, 255, 255, 0.1) 100%);
+    /* Gradiente de verde para ciano com transparência */
+    border-radius: 50%;
+    /* Forma circular (50% = círculo perfeito) */
+    cursor: pointer;
+    /* Cursor muda para indicar clicabilidade */
+    transition: all 0.1s ease;
+    /* Transição rápida para feedback imediato */
+    box-shadow: 0 0 20px rgba(0, 255, 153, 0.4), inset 0 0 20px rgba(0, 255, 153, 0.1);
+    /* Sombra externa e interna verde */
+    position: relative;
+    /* Para aniamações */
+}
+
+.cookie-button:hover {
+    /* Estilos quando o mouse passa sobre o cookie */
+    transform: scale(1.1);
+    /* Aumenta o tamanho em 10% */
+    box-shadow: 0 0 30px rgba(0, 255, 153, 0.8), inset 0 0 20px rgba(0, 255, 153, 0.2);
+    /* Aumenta o brilho da sombra */
+}
+
+.cookie-button:active {
+    /* Estilos quando o cookie é clicado */
+    transform: scale(0.95);
+    /* Diminui o tamanho em 5% (efeito de pressão) */
+    box-shadow: 0 0 10px rgba(0, 255, 153, 0.4), inset 0 0 30px rgba(0, 255, 153, 0.3);
+    /* Aumenta a sombra interna para efeito de pressionamento */
+}
+
+.click-feedback {
+    /* Parágrafo que mostra o feedback de pontos ao clicar */
+    position: absolute;
+    /* Posicionamento absoluto para aparecer sobre o cookie */
+    top: -50px;
+    /* Começa 50px acima do cookie */
+    font-size: 2em;
+    /* Tamanho grande */
+    color: #00ff99;
+    /* Cor verde */
+    font-weight: bold;
+    /* Texto em negrito */
+    pointer-events: none;
+    /* O elemento não interfere em cliques do mouse */
+    text-shadow: 0 0 5px #00ff99;
+    /* Sombra verde para efeito neon */
+    animation: floatUp 1s ease-out forwards;
+    /* Animação que faz o texto flutuar para cima e desaparecer */
+}
+
+@keyframes floatUp {
+    /* Define animação de flutuação para cima */
+    0% {
+        /* Início */
+        opacity: 1;
+        /* Completamente visível */
+        transform: translateY(0);
+        /* Sem movimento vertical */
+    }
+    100% {
+        /* Fim da animação */
+        opacity: 0;
+        /* Completamente invisível */
+        transform: translateY(-100px);
+        /* Sobe 100px */
+    }
+}
+
+/* ============================================ */
+/* CONTAINER DE POWER-UPS - Poderes especiais */
+/* ============================================ */
+
+.powerups-container {
+    /* Container que agrupa todos os power-ups */
+    width: 100%;
+    /* Ocupa toda a largura disponível */
+    background: rgba(0, 255, 255, 0.05);
+    /* Fundo com ciano bem transparente */
+    border: 1px solid #00ffff;
+    /* Borda ciano */
+    border-radius: 15px;
+    /* Bordas arredondadas */
+    padding: 25px;
+    /* Espaçamento interno */
+}
+
+.powerups-container h3 {
+    /* Título da seção de power-ups */
+    color: #00ffff;
+    /* Cor ciano */
+    margin-bottom: 20px;
+    /* Espaço abaixo do título */
+    text-align: center;
+    /* Centraliza o texto */
+    font-size: 1.3em;
+    /* Tamanho um pouco grande */
+    text-shadow: 0 0 10px #00ffff;
+    /* Sombra ciano */
+}
+
+.powerup-item {
+    /* Item individual de power-up */
+    display: inline-block;
+    /* Coloca items em linha */
+    margin: 10px;
+    /* Espaço de 10px ao redor de cada item */
+}
+
+.powerup-btn {
+    /* Botão do power-up */
+    background: linear-gradient(135deg, #00ff99 0%, #00ffcc 100%);
+    /* Gradiente verde-ciano (cores frias) */
+    border: 2px solid #00ff99;
+    /* Borda verde */
+    color: #0a1628;
+    /* Texto na cor azul escuro para contraste */
+    padding: 15px 20px;
+    /* Espaçamento interno */
+    border-radius: 12px;
+    /* Bordas arredondadas */
+    cursor: pointer;
+    /* Cursor muda para indicar clicabilidade */
+    font-weight: bold;
+    /* Texto em negrito */
+    transition: all 0.3s ease;
+    /* Transição suave */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centra horizontalmente */
+    gap: 8px;
+    /* Espaço entre elementos internos */
+    box-shadow: 0 0 15px rgba(0, 255, 153, 0.4);
+    /* Sombra verde */
+    font-family: 'Orbitron', sans-serif;
+    /* Usa a mesma fonte futurista */
+}
+
+.powerup-btn:hover {
+    /* Estilos quando o mouse passa sobre o botão */
+    transform: translateY(-3px);
+    /* Move 3px para cima */
+    box-shadow: 0 0 25px rgba(0, 255, 153, 0.8), 0 5px 15px rgba(0, 0, 0, 0.3);
+    /* Aumenta sombra e adiciona sombra de profundidade */
+}
+
+.powerup-btn:active {
+    /* Estilos quando o botão é clicado */
+    transform: translateY(0);
+    /* Volta ao normal */
+    box-shadow: 0 0 10px rgba(0, 255, 153, 0.4);
+    /* Reduz a sombra */
+}
+
+.powerup-icon {
+    /* Ícone do power-up (emoji) */
+    font-size: 1.8em;
+    /* Tamanho grande */
+}
+
+.powerup-name {
+    /* Nome do power-up */
+    font-size: 0.9em;
+    /* Tamanho ligeiramente menor */
+}
+
+.powerup-time {
+    /* Duração do poder em segundos */
+    font-size: 0.8em;
+    /* Tamanho pequeno */
+    opacity: 0.8;
+    /* Um pouco transparente */
+}
+
+/* ============================================ */
+/* PAINEL DE EXPLICAÇÃO - Coluna direita */
+/* ============================================ */
+
+.explanation-panel {
+    /* Painel com explicações educativas */
+    background: rgba(0, 255, 153, 0.05);
+    /* Fundo verde bem transparente */
+    border: 1px solid #00ff99;
+    /* Borda verde */
+    border-radius: 15px;
+    /* Bordas arredondadas */
+    padding: 20px;
+    /* Espaçamento interno */
+    height: fit-content;
+    /* Altura se adapta ao conteúdo */
+    position: sticky;
+    /* Quando a página rolar, o painel fica fixo no topo */
+    top: 20px;
+    /* Fica a 20px do topo quando sticky */
+}
+
+.explanation-panel h3 {
+    /* Título do painel */
+    color: #00ff99;
+    /* Cor verde */
+    margin-bottom: 20px;
+    /* Espaço abaixo */
+    text-shadow: 0 0 5px #00ff99;
+    /* Sombra verde */
+}
+
+.explanation-item {
+    /* Item individual de explicação */
+    margin-bottom: 20px;
+    /* Espaço abaixo de cada item */
+    padding-bottom: 15px;
+    /* Espaço interno abaixo */
+    border-bottom: 1px dashed #00ffff;
+    /* Linha tracejada ciano abaixo */
+}
+
+.explanation-item:last-child {
+    /* Último item (não tem linha abaixo) */
+    border-bottom: none;
+    /* Remove a borda do último item */
+}
+
+.explanation-item h4 {
+    /* Subtítulo de cada explicação */
+    color: #00ffff;
+    /* Cor ciano */
+    margin-bottom: 8px;
+    /* Espaço abaixo */
+    font-size: 1.1em;
+    /* Tamanho um pouco maior */
+}
+
+.explanation-item p {
+    /* Texto de explicação */
+    font-size: 0.85em;
+    /* Tamanho pequeno */
+    line-height: 1.5;
+    /* Espaço entre linhas */
+    color: #00ff99;
+    /* Cor verde */
+}
+
+.explanation-item code {
+    /* Código inline em explicações */
+    background: rgba(0, 255, 255, 0.1);
+    /* Fundo ciano transparente */
+    border: 1px solid #00ffff;
+    /* Borda ciano */
+    padding: 2px 6px;
+    /* Espaçamento interno */
+    border-radius: 3px;
+    /* Bordas levemente arredondadas */
+    color: #00ffff;
+    /* Cor ciano */
+    font-weight: bold;
+    /* Texto em negrito */
+}
+
+/* ============================================ */
+/* RODAPÉ - Footer */
+/* ============================================ */
+
+footer {
+    /* Estilos do rodapé */
+    text-align: center;
+    /* Centraliza o texto */
+    margin-top: 40px;
+    /* Espaço acima do footer */
+    padding-top: 30px;
+    /* Espaço interno acima */
+    border-top: 2px solid #00ff99;
+    /* Linha verde acima do footer */
+    color: #00ff99;
+    /* Cor verde */
+    font-size: 0.9em;
+    /* Tamanho pequeno */
+}
+
+/* ============================================ */
+/* RESPONSIVIDADE - Para telas menores */
+/* ============================================ */
+
+@media (max-width: 1200px) {
+    /* Quando a tela tem menos de 1200px de largura */
+    .game-container {
+        /* Reorganiza o layout */
+        grid-template-columns: 1fr;
+        /* Apenas 1 coluna em vez de 3 */
+    }
+    
+    .stats-panel,
+    .explanation-panel {
+        /* Painéis laterais */
+        position: static;
+        /* Remove sticky positioning */
+        top: auto;
+        /* Reseta a propriedade top */
+    }
+}
+
+@media (max-width: 768px) {
+    /* Quando a tela tem menos de 768px de largura (tablets) */
+    .container {
+        /* Container principal */
+        padding: 20px;
+        /* Reduz espaçamento interno */
+    }
+    
+    header h1 {
+        /* Título principal */
+        font-size: 2em;
+        /* Reduz tamanho do texto */
+    }
+    
+    .cookie-button {
+        /* Botão do cookie */
+        width: 150px;
+        /* Reduz largura */
+        height: 150px;
+        /* Reduz altura */
+        font-size: 4em;
+        /* Reduz tamanho do emoji */
+    }
+    
+    .powerup-btn {
+        /* Botões de power-up */
+        padding: 10px 15px;
+        /* Reduz espaçamento */
+        font-size: 0.8em;
+        /* Reduz tamanho do texto */
+    }
+}
+
+@media (max-width: 480px) {
+    /* Quando a tela tem menos de 480px de largura (celulares) */
+    .container {
+        /* Container principal */
+        padding: 15px;
+        /* Reduz espaçamento ainda mais */
+        border-radius: 10px;
+        /* Reduz curvatura das bordas */
+    }
+    
+    header h1 {
+        /* Título principal */
+        font-size: 1.5em;
+        /* Reduz para caber em celulares */
+    }
+    
+    .subtitle {
+        /* Subtítulo */
+        font-size: 1em;
+        /* Reduz tamanho */
+    }
+    
+    .cookie-button {
+        /* Botão do cookie */
+        width: 120px;
+        /* Reduz largura */
+        height: 120px;
+        /* Reduz altura */
+        font-size: 3em;
+        /* Reduz emoji */
+    }
+    
+    .stat-value {
+        /* Valores das estatísticas */
+        font-size: 1.2em;
+        /* Reduz tamanho */
+    }
+    
+    .powerup-item {
+        /* Items de power-up */
+        margin: 5px;
+        /* Reduz espaço */
+        display: block;
+        /* Coloca em linhas separadas */
+        width: 100%;
+        /* Ocupa toda a largura */
+    }
+    
+    .powerup-btn {
+        /* Botões de power-up */
+        width: 100%;
+        /* Ocupa toda a largura disponível */
+    }
+}
